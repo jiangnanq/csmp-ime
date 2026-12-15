@@ -1,0 +1,9 @@
+# 打包产物（scripts/pack.sh 生成）
+dist/
+# Rime 部署产物、用户词典
+build/
+*.userdb/
+*.userdb
+user.yaml
+installation.yaml
+.DS_Store

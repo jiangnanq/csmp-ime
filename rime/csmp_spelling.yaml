@@ -1,0 +1,227 @@
+# Rime spelling presets for CSMP
+# encoding: utf-8
+#
+# 拼音方案库 —— 所有“按键 → 拼音”的规则都集中在这里。
+#
+# 使用方法：
+#   在 csmp_sp.schema.yaml 里把
+#       speller:
+#         __include: csmp_spelling:/mspy
+#   中的 mspy 换成下面任意一个方案名（quanpin / mspy / xiaohe / ziranma / custom），
+#   重新部署即可。
+#
+# 自定义方案：
+#   修改本文件末尾的 custom 段（以微软双拼为模板），然后在 csmp_sp 中选用 custom。
+#
+# 模糊音：
+#   每个方案的 algebra 开头都有一段注释掉的模糊音规则，去掉行首 # 即可启用。
+#   模糊音必须写在其他规则之前（双拼的 xform 会把拼音改写成键位，之后就无法再匹配拼音了）。
+#
+# 规则语法速查（spelling algebra）：
+#   xform/A/B/   把拼写 A 改写为 B（原拼写不再保留）
+#   derive/A/B/  由 A 派生出 B（原拼写仍然保留）
+#   abbrev/A/B/  同 derive，但派生出的是简拼（只用于词组首字母等）
+#   erase/A/     删除拼写 A
+#   xlit/ABC/abc/ 逐字母替换
+
+# ---------------------------------------------------------------- 全拼
+quanpin:
+  alphabet: zyxwvutsrqponmlkjihgfedcba
+  delimiter: " '"
+  algebra:
+    # ---- 模糊音（按需取消注释）----
+    # - derive/^([zcs])h/$1/             # zh, ch, sh => z, c, s
+    # - derive/^([zcs])([^h])/$1h$2/     # z, c, s => zh, ch, sh
+    # - derive/^n/l/                     # n => l
+    # - derive/^l/n/                     # l => n
+    # - derive/([ei])n$/$1ng/            # en => eng, in => ing
+    # - derive/([ei])ng$/$1n/            # eng => en, ing => in
+    # - derive/^([bpmf])eng$/$1ong/      # meng => mong
+    # - derive/an$/ang/                  # an => ang
+    # - derive/ang$/an/                  # ang => an
+    # - derive/^hu/fu/ ; derive/^fu/hu/  # 湖南话 h/f 请参考 pinyin.yaml 的 hu_f_buhun
+    # ---- 简拼 ----
+    - abbrev/^([a-z]).+$/$1/           # 首字母简拼
+    - abbrev/^([zcs]h).+$/$1/          # zh/ch/sh 简拼
+    # ---- 容错 ----
+    - derive/^([nl])ve$/$1ue/          # nüe = nue, lüe = lue
+    - derive/^([jqxy])u/$1v/           # ju = jv
+    - derive/un$/uen/                  # gun = guen
+    - derive/ui$/uei/                  # gui = guei
+    - derive/iu$/iou/                  # jiu = jiou
+    # ---- 常见按键错误自动纠正 ----
+    - derive/([aeiou])ng$/$1gn/        # dagn => dang
+    - derive/([dtngkhrzcs])o(u|ng)$/$1o/  # zho => zhong|zhou
+    - derive/ong$/on/                  # zhonguo => zhong guo
+    - derive/ao$/oa/                   # hoa => hao
+    - derive/([iu])a(o|ng?)$/a$1$2/    # tain => tian
+
+# ---------------------------------------------------------------- 微软双拼
+mspy:
+  alphabet: zyxwvutsrqponmlkjihgfedcba;
+  delimiter: " '"
+  algebra:
+    # ---- 模糊音（按需取消注释，必须在下方 xform 之前）----
+    # - derive/^([zcs])h/$1/
+    # - derive/^([zcs])([^h])/$1h$2/
+    # - derive/^n/l/
+    # - derive/^l/n/
+    # - derive/([ei])n$/$1ng/
+    # - derive/([ei])ng$/$1n/
+    - erase/^xx$/
+    - derive/^([jqxy])u$/$1v/
+    - derive/^([aoe].*)$/o$1/
+    - xform/^([ae])(.*)$/$1$1$2/
+    - xform/iu$/Q/
+    - xform/[iu]a$/W/
+    - xform/er$|[uv]an$/R/
+    - xform/[uv]e$/T/
+    - xform/v$|uai$/Y/
+    - xform/^sh/U/
+    - xform/^ch/I/
+    - xform/^zh/V/
+    - xform/uo$/O/
+    - xform/[uv]n$/P/
+    - xform/i?ong$/S/
+    - xform/[iu]ang$/D/
+    - xform/(.)en$/$1F/
+    - xform/(.)eng$/$1G/
+    - xform/(.)ang$/$1H/
+    - xform/ian$/M/
+    - xform/(.)an$/$1J/
+    - xform/iao$/C/
+    - xform/(.)ao$/$1K/
+    - xform/(.)ai$/$1L/
+    - xform/(.)ei$/$1Z/
+    - xform/ie$/X/
+    - xform/ui$/V/
+    - xform/(.)ou$/$1B/
+    - xform/in$/N/
+    - xform/ing$/;/
+    - xlit/QWRTYUIOPSDFGHMJCKLZXVBN/qwrtyuiopsdfghmjcklzxvbn/
+    - abbrev/^(.).+$/$1/               # 声母简拼
+
+# ---------------------------------------------------------------- 小鹤双拼
+xiaohe:
+  alphabet: zyxwvutsrqponmlkjihgfedcba
+  delimiter: " '"
+  algebra:
+    # ---- 模糊音（按需取消注释，必须在下方 xform 之前）----
+    # - derive/^([zcs])h/$1/
+    # - derive/^([zcs])([^h])/$1h$2/
+    # - derive/^n/l/
+    # - derive/^l/n/
+    - erase/^xx$/
+    - derive/^([jqxy])u$/$1v/
+    - derive/^([aoe])([ioun])$/$1$1$2/
+    - xform/^([aoe])(ng)?$/$1$1$2/
+    - xform/iu$/Q/
+    - xform/(.)ei$/$1W/
+    - xform/uan$/R/
+    - xform/[uv]e$/T/
+    - xform/un$/Y/
+    - xform/^sh/U/
+    - xform/^ch/I/
+    - xform/^zh/V/
+    - xform/uo$/O/
+    - xform/ie$/P/
+    - xform/i?ong$/S/
+    - xform/ing$|uai$/K/
+    - xform/(.)ai$/$1D/
+    - xform/(.)en$/$1F/
+    - xform/(.)eng$/$1G/
+    - xform/[iu]ang$/L/
+    - xform/(.)ang$/$1H/
+    - xform/ian$/M/
+    - xform/(.)an$/$1J/
+    - xform/(.)ou$/$1Z/
+    - xform/[iu]a$/X/
+    - xform/iao$/N/
+    - xform/(.)ao$/$1C/
+    - xform/ui$/V/
+    - xform/in$/B/
+    - xlit/QWRTYUIOPSDFGHJKLZXCVBNM/qwrtyuiopsdfghjklzxcvbnm/
+    - abbrev/^(.).+$/$1/
+
+# ---------------------------------------------------------------- 自然码双拼
+ziranma:
+  alphabet: zyxwvutsrqponmlkjihgfedcba
+  delimiter: " '"
+  algebra:
+    # ---- 模糊音（按需取消注释，必须在下方 xform 之前）----
+    # - derive/^([zcs])h/$1/
+    # - derive/^([zcs])([^h])/$1h$2/
+    # - derive/^n/l/
+    # - derive/^l/n/
+    - erase/^xx$/
+    - derive/^([jqxy])u$/$1v/
+    - derive/^([aoe])([ioun])$/$1$1$2/
+    - xform/^([aoe])(ng)?$/$1$1$2/
+    - xform/iu$/Q/
+    - xform/[iu]a$/W/
+    - xform/[uv]an$/R/
+    - xform/[uv]e$/T/
+    - xform/ing$|uai$/Y/
+    - xform/^sh/U/
+    - xform/^ch/I/
+    - xform/^zh/V/
+    - xform/uo$/O/
+    - xform/[uv]n$/P/
+    - xform/i?ong$/S/
+    - xform/[iu]ang$/D/
+    - xform/(.)en$/$1F/
+    - xform/(.)eng$/$1G/
+    - xform/(.)ang$/$1H/
+    - xform/ian$/M/
+    - xform/(.)an$/$1J/
+    - xform/iao$/C/
+    - xform/(.)ao$/$1K/
+    - xform/(.)ai$/$1L/
+    - xform/(.)ei$/$1Z/
+    - xform/ie$/X/
+    - xform/ui$/V/
+    - xform/(.)ou$/$1B/
+    - xform/in$/N/
+    - xlit/QWRTYUIOPSDFGHMJCKLZXVBN/qwrtyuiopsdfghmjcklzxvbn/
+    - abbrev/^(.).+$/$1/
+
+# ---------------------------------------------------------------- 自定义方案
+# 以微软双拼为模板。思路：先用 xform 把韵母/声母改成大写占位，
+# 最后用 xlit 统一转回小写键位，避免规则之间相互干扰。
+# 若用到 ; 等非字母键，记得加进 alphabet。
+custom:
+  alphabet: zyxwvutsrqponmlkjihgfedcba;
+  delimiter: " '"
+  algebra:
+    - erase/^xx$/
+    - derive/^([jqxy])u$/$1v/
+    - derive/^([aoe].*)$/o$1/          # 零声母用 o 引导
+    - xform/^([ae])(.*)$/$1$1$2/
+    - xform/iu$/Q/
+    - xform/[iu]a$/W/
+    - xform/er$|[uv]an$/R/
+    - xform/[uv]e$/T/
+    - xform/v$|uai$/Y/
+    - xform/^sh/U/
+    - xform/^ch/I/
+    - xform/^zh/V/
+    - xform/uo$/O/
+    - xform/[uv]n$/P/
+    - xform/i?ong$/S/
+    - xform/[iu]ang$/D/
+    - xform/(.)en$/$1F/
+    - xform/(.)eng$/$1G/
+    - xform/(.)ang$/$1H/
+    - xform/ian$/M/
+    - xform/(.)an$/$1J/
+    - xform/iao$/C/
+    - xform/(.)ao$/$1K/
+    - xform/(.)ai$/$1L/
+    - xform/(.)ei$/$1Z/
+    - xform/ie$/X/
+    - xform/ui$/V/
+    - xform/(.)ou$/$1B/
+    - xform/in$/N/
+    - xform/ing$/;/
+    - xlit/QWRTYUIOPSDFGHMJCKLZXVBN/qwrtyuiopsdfghmjcklzxvbn/
+    - abbrev/^(.).+$/$1/

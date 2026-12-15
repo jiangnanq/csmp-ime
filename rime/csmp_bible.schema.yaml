@@ -1,0 +1,30 @@
+# Rime schema
+# encoding: utf-8
+#
+# 辅助方案：只用于在部署时为「全拼」编译经文关键字词典（csmp_bible）的拼写索引。
+# 不必放进方案选单；拼写规则自动与 csmp 保持一致（含 csmp.custom.yaml 的补丁）。
+
+schema:
+  schema_id: csmp_bible
+  name: CSMP经文索引（全拼）
+  version: "1.0"
+
+engine:
+  processors:
+    - speller
+    - express_editor
+  segmentors:
+    - abc_segmentor
+  translators:
+    - script_translator
+
+speller:
+  __include: csmp.schema:/speller
+
+translator:
+  dictionary: csmp_bible
+  prism: csmp_bible
+  enable_user_dict: false
+
+__patch:
+  - csmp.custom:/patch?

@@ -1,0 +1,12 @@
+# Rime table
+# coding: utf-8
+#@/db_name	csmp_phrase.txt
+#@/db_type	tabledb
+#
+# CSMP 自定义短语（固定在首位的快捷输入）
+# 格式：短语<Tab>编码<Tab>权重
+# 编码是“按键序列”，与全拼/双拼无关，两套方案都能用。
+#
+# 示例（去掉行首 # 生效）：
+# me@example.com	yx	1
+

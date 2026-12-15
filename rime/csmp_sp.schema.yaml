@@ -1,0 +1,28 @@
+# Rime schema
+# encoding: utf-8
+
+schema:
+  schema_id: csmp_sp
+  name: CSMP双拼
+  version: "1.0"
+  author:
+    - joshuajiang
+  description: |
+    CSMP 中文输入法 · 双拼
+    默认微软双拼；在本文件 speller 一节改一个词即可换成小鹤/自然码/自定义方案。
+  dependencies:
+    - csmp_sp_bible     # 经文关键字索引
+
+__include: csmp_common:/
+
+# 双拼方案：mspy（微软）| xiaohe（小鹤）| ziranma（自然码）| custom（自定义）
+# 规则定义见 csmp_spelling.yaml
+speller:
+  __include: csmp_spelling:/mspy
+
+__patch:
+  # 双拼的编码不是拼音，不改写预编辑区
+  - translator/preedit_format: []
+    translator/prism: csmp_sp       # 与全拼共用词库，但需独立的拼写索引
+    bible_kw/prism: csmp_sp_bible   # 经文关键字索引同理
+  - csmp_sp.custom:/patch?

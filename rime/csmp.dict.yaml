@@ -1,0 +1,24 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# CSMP 主词库（入口文件）
+#   - csmp_custom  你自己的词库（放最上面：有重复词条时，上面的权重生效）
+#   - cn_dicts/*   雾凇拼音词库（简体，离线随包附带）
+#                  https://github.com/iDvel/rime-ice  GPL-3.0
+#
+# 想追加更多词库：新建 xxx.dict.yaml，并把 xxx 加到 import_tables。
+# 想要部署更快、占用更小：注释掉 cn_dicts/tencent（约 1/3 的体积）。
+
+---
+name: csmp
+version: "1.1"
+sort: by_weight
+use_preset_vocabulary: false
+import_tables:
+  - csmp_custom
+  - cn_dicts/8105      # 字表
+  - cn_dicts/base      # 基础词库
+  - cn_dicts/ext       # 扩展词库
+  - cn_dicts/tencent   # 腾讯词向量（大词库，部署时间较长）
+  - cn_dicts/others    # 杂项
+...

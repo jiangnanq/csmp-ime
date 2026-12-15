@@ -1,0 +1,117 @@
+# Rime shared schema settings for CSMP
+# encoding: utf-8
+#
+# csmp（全拼）与 csmp_sp（双拼）共用的引擎配置。
+# 两个方案除 speller 外完全一致，且共用同一个词库与用户词典（学习记录互通）。
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ 中文, 英文 ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: traditionalization
+    reset: 0
+    states: [ 简体, 繁体 ]
+  - name: ascii_punct
+    states: [ 中文标点, 英文标点 ]
+
+engine:
+  processors:
+    - ascii_composer
+    - lua_processor@csmp_bible_processor     # 经文模式下数字键：章节 or 选候选
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - table_translator@custom_phrase
+    - script_translator
+    - lua_translator@csmp_date
+    - lua_translator@csmp_bible_translator   # 经文输入
+  filters:
+    - simplifier@traditionalize
+    - uniquifier
+
+translator:
+  dictionary: csmp
+  enable_user_dict: true       # 记忆用户输入，调整词频
+  enable_sentence: true        # 整句输入
+  spelling_hints: 0            # 候选旁显示拼音的字数，0 为关闭
+  preedit_format:
+    - xform/([nl])v/$1ü/
+    - xform/([nl])ue/$1üe/
+    - xform/([jqxy])v/$1u/
+
+# 简繁切换：词库本身是简体，打开「繁」时转换输出
+traditionalize:
+  option_name: traditionalization
+  opencc_config: s2t.json       # s2t | s2tw（台湾字形）| s2hk（香港字形）
+  tips: none
+  tags: [ abc, bible_ref, bible_key ]          # 拼音候选和经文跟随简繁开关
+
+# 自定义短语：csmp_phrase.txt（固定位置的快捷短语，如 yx → 邮箱地址）
+custom_phrase:
+  dictionary: ""
+  user_dict: csmp_phrase
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 1
+
+punctuator:
+  import_preset: symbols       # 输入 /fh /jt /xl 等可调出符号表
+
+key_binder:
+  import_preset: default
+  bindings:
+    # 按 ~ 打开设置菜单（方案、简繁、全半角、标点）；英文模式下 ~ 照常输入
+    - { when: always, accept: asciitilde, send: F4 }
+    - { when: always, accept: Shift+asciitilde, send: F4 }   # macOS 等平台按 ~ 时带 Shift
+
+recognizer:
+  import_preset: default
+  patterns:
+    punct: '^/([0-9]0?|[A-Za-z]+)$'
+    # 经文引用：`` + 书卷 + 章节（; 供微软双拼使用）
+    bible_ref: '^``[0-9]?[a-z;]*([0-9][0-9:.-]*)?$'
+    # 经文搜索：` + 关键字拼音
+    bible_key: '^`[a-z;]*$'
+
+# 经文关键字：用圣经词频的专用词典把拼音转成汉字，再在经文中查找
+bible_kw:
+  dictionary: csmp_bible
+  prism: csmp_bible
+  enable_user_dict: false
+  enable_sentence: true
+  spelling_hints: 30           # 取得全拼读音，用于按读音搜索（双拼也适用）
+
+# 经文输入（和合本，离线）。用法见 README。
+bible:
+  ref_prefix: "``"             # 引用经文（书卷+章节），需与 recognizer/patterns/bible_ref 一致
+  key_prefix: "`"              # 关键字搜索，需与 recognizer/patterns/bible_key 一致
+  tips: ""                     # 输入框后的提示，如 〔经文〕；默认不显示
+  key_tips: ""
+  # 候选格式，按顺序列出；第一个也用于逐节列表和关键字结果。
+  #   {text} 经文   {ntext} 带上标节号的经文（多节时）
+  #   {ref} 约翰福音 3:16   {sref} 约3:16   {book} 约翰福音   {short} 约   {loc} 3:16
+  formats:
+    - "{text}（{ref}）"
+    - "{ref} {ntext}"
+    - "{text}"
+    - "{ref}"
+  ref_space: " "               # {ref} 中书名与章节之间的分隔，可设为 ""
+  joiner: ""                   # 多节经文之间的连接符
+  keep_shen_space: false       # 保留「　神」前的全角空格（和合本“神”字抬头格式）
+  keep_brackets: false         # 保留 [ ]（和合本中译者补充的字）
+  max_results: 50              # 关键字搜索最多显示的经节数

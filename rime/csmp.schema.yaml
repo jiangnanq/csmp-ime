@@ -1,0 +1,23 @@
+# Rime schema
+# encoding: utf-8
+
+schema:
+  schema_id: csmp
+  name: CSMP全拼
+  version: "1.0"
+  author:
+    - joshuajiang
+  description: |
+    CSMP 中文输入法 · 全拼
+    离线词库（朙月拼音 + 八股文词汇 + 自定义词库），默认简体输出。
+  dependencies:
+    - csmp_bible        # 经文关键字索引
+
+__include: csmp_common:/
+
+# 拼音方案：见 csmp_spelling.yaml
+speller:
+  __include: csmp_spelling:/quanpin
+
+__patch:
+  - csmp.custom:/patch?

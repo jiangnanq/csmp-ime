@@ -1,0 +1,17 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# CSMP 自定义词库
+#
+# 格式：词语<Tab>拼音（音节间以空格分隔）<Tab>权重（可省略，越大越靠前）
+# 修改后需要“重新部署”才生效。
+# 注意：分隔符必须是 Tab，不能是空格。
+
+---
+name: csmp_custom
+version: "1.0"
+sort: by_weight
+...
+
+鼠须管	shu xu guan	100
+输入法	shu ru fa	100
