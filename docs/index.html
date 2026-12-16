@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CSMP 中文输入法</title>
-<meta name="description" content="基于 Rime 的离线拼音输入法，打几个字母就能输入和合本经文。支持 macOS 和 Windows。">
+<title>圣经中文输入法</title>
+<meta name="description" content="圣经中文输入法：基于 Rime 的离线拼音输入法，打几个字母就能输入和合本经文。支持 macOS 和 Windows。">
 <style>
   :root {
     --bg: #ffffff;
@@ -91,6 +91,26 @@
   .cand.on { background: var(--accent); color: #fff; }
   .cand.on .n, .cand.on .c { color: #eee; }
 
+  /* 键盘示意 */
+  .kb-intro { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; margin-bottom: 22px;
+    border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .kb { display: flex; flex-direction: column; gap: 6px; flex: none; }
+  .kb-row { display: flex; gap: 6px; }
+  .k { width: 46px; height: 46px; border: 1px solid #d5d9de; border-bottom-width: 3px; border-radius: 7px;
+    background: #fff; color: #9aa1a9; font-size: 15px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; line-height: 1.05; }
+  .k small { font-size: 11px; }
+  .k.fn { font-size: 12px; }
+  .k.wide { width: 64px; font-size: 13px; }
+  .k.hot { width: 52px; height: 52px; margin: -3px 0; border-color: var(--accent); background: #e8f2fc; color: var(--accent);
+    font: 700 30px/0.9 ui-monospace, Menlo, Consolas, monospace; box-shadow: 0 0 0 4px rgba(0, 120, 215, .15); }
+  .k.hot small { font-size: 15px; line-height: 1; margin-top: -4px; }
+  .k.hot b { display: block; height: 18px; line-height: 1; transform: translateY(4px); }
+  .kb-text { flex: 1; min-width: 240px; }
+  .kb-text h3 { margin: 0 0 6px; font-size: 19px; }
+  .kb-text p { margin: 0 0 4px; }
+  .kb-tip { color: var(--muted); font-size: 14px; }
+
   /* 用法 */
   .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
   .key { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; }
@@ -127,7 +147,7 @@
 <header>
   <div class="wrap">
     <div class="logo">经</div>
-    <h1>CSMP 中文输入法</h1>
+    <h1>圣经中文输入法</h1>
     <p class="tagline">离线拼音输入法，打几个字母就能输入和合本经文，带章节出处。</p>
     <div class="downloads">
       <a class="btn" id="dl-mac" href="https://github.com/jiangnanq/csmp-ime/releases/download/v1.2.1/CSMP-Mac-1.2.1-20261216.pkg">
@@ -192,6 +212,19 @@
   <div class="wrap">
     <h2>三个键</h2>
     <p class="lead">平时就是普通的拼音输入法，需要经文时按下面的键。</p>
+    <div class="kb-intro">
+      <div class="kb" aria-hidden="true">
+        <div class="kb-row"><span class="k">Esc</span><span class="k fn">F1</span><span class="k fn">F2</span><span class="k fn">F3</span></div>
+        <div class="kb-row"><span class="k hot"><small>~</small><b>`</b></span><span class="k"><small>!</small>1</span><span class="k"><small>@</small>2</span><span class="k"><small>#</small>3</span><span class="k"><small>$</small>4</span></div>
+        <div class="kb-row"><span class="k wide">Tab</span><span class="k">Q</span><span class="k">W</span><span class="k">E</span></div>
+      </div>
+      <div class="kb-text">
+        <h3>认识反引号键（ ` ）</h3>
+        <p>就是键盘左上角、<b>数字 1 左边</b>（Esc 下面）的那个键，叫「反引号」。</p>
+        <p>直接按是 <kbd>`</kbd>；按住 Shift 再按是 <kbd>~</kbd>。经文输入和设置菜单都用这一个键。</p>
+        <p class="kb-tip">要打出 ` 符号本身：按一下后直接按空格。</p>
+      </div>
+    </div>
     <div class="keys">
       <div class="key"><kbd>``</kbd><h3>引用经文</h3><p>书卷 + 章:节，如 <code>``yhfy3:16</code>、<code>``chuang1.1-3</code>、<code>``shi23</code>（整章）</p></div>
       <div class="key"><kbd>`</kbd><h3>搜索经文</h3><p>关键字拼音，如 <code>`shenaishiren</code>，也可只打首字母 <code>`yhhswdmz</code></p></div>
@@ -235,7 +268,7 @@
 
 <footer>
   <div class="wrap">
-    <p>CSMP 中文输入法 · <a href="https://github.com/jiangnanq/csmp-ime">源代码与说明</a> · <a href="https://github.com/jiangnanq/csmp-ime/issues">反馈问题</a></p>
+    <p>圣经中文输入法（CSMP） · <a href="https://github.com/jiangnanq/csmp-ime">源代码与说明</a> · <a href="https://github.com/jiangnanq/csmp-ime/issues">反馈问题</a></p>
     <p>基于 <a href="https://rime.im">Rime 中州韵</a>，附带 <a href="https://github.com/rime/squirrel">鼠须管</a>、<a href="https://github.com/rime/weasel">小狼毫</a>、<a href="https://github.com/iDvel/rime-ice">雾凇拼音</a>（均为 GPL-3.0 开源软件）。经文为和合本。上面的截图为示意图，内容取自输入法的实际候选。</p>
   </div>
 </footer>
