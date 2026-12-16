@@ -7,3 +7,5 @@ build/
 user.yaml
 installation.yaml
 .DS_Store
+# 第三方安装程序（打包用，不入库）
+vendor/

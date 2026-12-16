@@ -430,10 +430,32 @@ function T.init(env)
   end
 end
 
+-- 经文候选先收进 BUF，最后统一输出，好在输入框里显示「第几页/共几页」
+local BUF
 local function yield_text(text, seg, comment, preedit)
+  if BUF then
+    BUF[#BUF + 1] = { text, comment, preedit }
+    return
+  end
   local c = Candidate("bible", seg.start, seg._end, text, comment or "")
   if preedit then c.preedit = preedit end
   yield(c)
+end
+
+local function flush(seg, env, input)
+  local list = BUF
+  BUF = nil
+  if not list then return end
+  local size = env.engine.schema.page_size
+  if not size or size < 1 then size = 9 end
+  local pages = (#list + size - 1) // size
+  for i, x in ipairs(list) do
+    local pre = x[3] or input
+    if pages > 1 then
+      pre = pre .. "  第" .. ((i - 1) // size + 1) .. "/" .. pages .. "页"
+    end
+    yield_text(x[1], seg, x[2], pre)
+  end
 end
 
 local function translate_ref(books, rest, seg, env)
@@ -668,6 +690,8 @@ local function mode_of(input, opt)
   if kp ~= "" and input:sub(1, #kp) == kp then return "key", (input:sub(#kp + 1):gsub("'", "")) end
 end
 
+local translate
+
 function T.func(input, seg, env)
   if not (seg:has_tag("bible_ref") or seg:has_tag("bible_key")) then return end
   local mode, body = mode_of(input, env.opt)
@@ -680,6 +704,13 @@ function T.func(input, seg, env)
   end)
   if body == "" then return end
   load()
+  BUF = {}
+  local ok, err = pcall(translate, mode, body, seg, env)
+  if not ok and log then log.error("csmp_bible: " .. tostring(err)) end
+  flush(seg, env, input)
+end
+
+translate = function(mode, body, seg, env)
   if mode == "key" then
     translate_keyword(body, seg, env)
     return

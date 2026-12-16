@@ -12,6 +12,7 @@ patch:
   style/corner_radius: 8
   style/hilited_corner_radius: 6
   style/candidate_format: "[label] [candidate] [comment]"
+  style/show_paging: true                 # 候选窗显示 ▲▼ 翻页箭头
   preset_color_schemes/csmp_light:
     name: CSMP浅色
     back_color: 0xFFFAFAFA

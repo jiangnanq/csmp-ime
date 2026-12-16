@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>CSMP 中文输入法</title>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true"/>
+    <script><![CDATA[
+    // 没装鼠须管，或版本低于 __SQUIRREL_VERSION__，才安装附带的鼠须管
+    function needSquirrel() {
+        var app = system.files.bundleAtPath('/Library/Input Methods/Squirrel.app');
+        if (!app) return true;
+        var v = app.CFBundleVersion || app.CFBundleShortVersionString;
+        if (!v) return true;
+        return system.compareVersions(v, '__SQUIRREL_VERSION__') < 0;
+    }
+    ]]></script>
+    <choices-outline>
+        <line choice="squirrel"/>
+        <line choice="csmp"/>
+    </choices-outline>
+    <choice id="squirrel" title="鼠须管" visible="false" start_selected="needSquirrel()">
+        <pkg-ref id="im.rime.inputmethod.Squirrel"/>
+    </choice>
+    <choice id="csmp" title="CSMP 中文输入法" visible="false">
+        <pkg-ref id="org.csmp.ime"/>
+    </choice>
+    <pkg-ref id="im.rime.inputmethod.Squirrel" version="__SQUIRREL_VERSION__" onConclusion="RequireLogout">__SQUIRREL_PKG__</pkg-ref>
+    <pkg-ref id="org.csmp.ime" version="__VERSION__">csmp.pkg</pkg-ref>
+</installer-gui-script>

@@ -9,6 +9,9 @@ patch:
   style/font_point: 13
   style/layout/round_corner: 6
   style/layout/corner_radius: 8
+  # 候选窗最宽 720 像素（同鼠须管）：超出就换行，长经文不会拉成一整条
+  style/layout/max_width: 720
+  style/layout/max_height: 640
   preset_color_schemes/csmp_light:
     name: CSMP浅色
     back_color: 0xFFFAFAFA

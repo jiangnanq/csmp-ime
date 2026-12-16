@@ -3,12 +3,28 @@
 基于 [Rime 中州韵](https://rime.im) 引擎的一套输入方案，以鼠须管（macOS）为主要开发平台，
 同一份配置可用于所有 Rime 前端。**完全离线**：词库（雾凇拼音）、圣经全文（和合本）、繁简转换数据都随包附带，不联网。
 
+## 下载安装（傻瓜包）
+
+到 [Releases](https://github.com/jiangnanq/csmp-ime/releases/latest) 下载，双击安装即可，默认 **CSMP全拼**：
+
+| 系统 | 文件 | 说明 |
+|---|---|---|
+| macOS | `CSMP-Mac-<版本>.pkg` | 没装鼠须管会自动装上（第一次装完需注销一次） |
+| Windows | `CSMP-Setup-<版本>.exe` | 没装小狼毫会自动装上，只需点一次「是」 |
+
+安装包没有付费签名，第一次打开时系统会拦一下：
+
+- **macOS**：提示「无法验证开发者」时，打开「系统设置 → 隐私与安全性」，在下方点「仍要打开」。
+- **Windows**：出现「Windows 已保护你的电脑」时，点「更多信息」→「仍要运行」。
+
+装好后：按 `~` 打开设置菜单，按两下 `` ` `` 引用经文，按一下 `` ` `` 搜索经文。
+
 ## 功能
 
 | 功能 | 说明 |
 |---|---|
 | **经文输入** | 按两下 ``` `` ``` 输入书卷章节，按一下 `` ` `` 输入关键字，直接出和合本经文并带出处，详见下文 |
-| 两套方案 | **CSMP双拼**（默认微软双拼）、**CSMP全拼**；`` Ctrl+` `` 或 `F4` 切换，二者共用词库与学习记录 |
+| 两套方案 | **CSMP全拼**（默认）、**CSMP双拼**（微软双拼）；按 `~`、`` Ctrl+` `` 或 `F4` 切换，二者共用词库与学习记录 |
 | 拼音方案可自定义 | 所有按键规则集中在 `rime/csmp_spelling.yaml`，内置 全拼 / 微软 / 小鹤 / 自然码 / 自定义模板 |
 | 大词库 | [雾凇拼音](https://github.com/iDvel/rime-ice)简体词库（字表+基础+扩展+腾讯词向量，约 190 万条），随包附带、离线使用 |
 | 简繁切换 | 默认简体；方案菜单（F4）可切繁体，经 OpenCC 转换 |
@@ -101,13 +117,14 @@
 | 平台 | 前端 | 用户目录 | 安装方式 |
 |---|---|---|---|
 | macOS | 鼠须管 Squirrel | `~/Library/Rime` | `scripts/install.sh` |
-| Windows | 小狼毫 Weasel | `%APPDATA%\Rime` | 解压 `CSMP-Windows-<日期>.zip`，双击 `install.bat` |
+| Windows | 小狼毫 Weasel | `%APPDATA%\Rime` | 双击 `CSMP-Setup-<版本>-<日期>.exe`（自动安装小狼毫）；或解压 `CSMP-Windows-<日期>.zip` 双击 `install.bat` |
 | Linux | fcitx5-rime | `~/.local/share/fcitx5/rime` | `scripts/install.sh` |
 | Linux | ibus-rime | `~/.config/ibus/rime` | `scripts/install.sh` |
 | Android | 同文 Trime | `/sdcard/rime` | 解压 `CSMP-手机-<日期>.zip` 到该目录，在 App 内部署 |
 | iOS | 仓输入法 Hamster | App 内 | 在 App 里导入 `CSMP-手机-<日期>.zip`，重新部署 |
 
-安装包用 `scripts/pack.sh` 生成到 `dist/`，每个包里都附有中文《安装说明.txt》。
+安装程序用 `tools/build_pkg.sh`（macOS .pkg，需 `vendor/squirrel/Squirrel-*.pkg`）和 `tools/build_exe.sh`（Windows .exe）生成。zip 安装包用 `scripts/pack.sh [windows] [windows-full] [mobile]` 生成到 `dist/`，每个包里都附有中文《安装说明.txt》。
+Windows 安装程序（exe）用 `tools/build_exe.sh` 生成，需要 `brew install makensis`，并把小狼毫官方安装程序放在 `vendor/weasel/`。
 
 首次部署要编译约 190 万条词，需要几十秒，期间输入法可能暂时没有候选。
 
@@ -168,8 +185,13 @@ scripts/
   install.sh               macOS / Linux 安装
   install.ps1 / install.bat   Windows 安装（双击 bat）
   pack.sh                  生成 Windows 和手机安装包到 dist/
+installer/
+  csmp.nsi                 Windows 安装程序（NSIS）源文件
+  macos/                   macOS 安装包的 Distribution、安装后脚本、欢迎页
 tools/
   test.sh                  在临时目录编译并模拟输入（macOS，借用鼠须管的 librime）
+  build_exe.sh             生成 Windows 安装程序 dist/CSMP-Setup-*.exe
+  build_pkg.sh             生成 macOS 安装包 dist/CSMP-Mac-*.pkg
   build_bible.py           从 eBible.org 的 VPL SQL 生成 bible/cuv_s.txt
   build_bible_dict.py      生成 csmp_bible.dict.yaml 和 bible/cuv_s_pinyin.txt
   pack.py                  打包脚本（pack.sh 调用）

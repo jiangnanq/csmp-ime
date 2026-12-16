@@ -2,8 +2,8 @@
 # CSMP 全局设置
 patch:
   schema_list:
-    - schema: csmp_sp      # 双拼（默认微软双拼）
-    - schema: csmp         # 全拼
+    - schema: csmp         # 全拼（排第一 = 默认方案）
+    - schema: csmp_sp      # 双拼（微软双拼）
   menu/page_size: 9
   # Shift 切换中英文：commit_code 把已输入的编码上屏；noop 不处理
   ascii_composer/switch_key/Shift_L: commit_code

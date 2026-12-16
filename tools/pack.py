@@ -3,7 +3,9 @@
 用法：python3 tools/pack.py   （输出到 dist/）
 """
 import datetime
+import glob
 import os
+import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,17 +15,18 @@ DATE = datetime.date.today().strftime("%Y%m%d")
 SKIP_DIRS = {"build"}
 SKIP_FILES = {".DS_Store"}
 
-WIN_README = """CSMP 中文输入法 · Windows 安装说明
+WIN_README_TEMPLATE = """CSMP 中文输入法 · Windows 安装说明
 ====================================
 
-一、先安装小狼毫（Weasel）
-    到 https://rime.im 下载「小狼毫」并安装（0.15 或更新版本）。
-    已经装过可跳过。
-
+{WEASEL_STEP}
 二、安装 CSMP
     1. 把本压缩包完整解压（不要在压缩软件里直接运行）。
     2. 双击 install.bat。
-    3. 等窗口提示「部署完成」，按任意键关闭。首次部署要一两分钟。
+    3. 等窗口提示「部署完成，CSMP 已是默认方案」，按任意键关闭。首次部署要一两分钟。
+    4. 按 Win+空格 切换到「小狼毫」，就可以用了。
+
+    安装过程会记录在桌面的「CSMP安装记录.txt」。如果提示「部署没有成功」，
+    桌面上会多一个「CSMP诊断.txt」，把它发给维护者即可。
 
     你原来的小狼毫配置里如有同名文件，会先备份到
     %APPDATA%\\Rime\\csmp_backup_<时间>\\ 文件夹。
@@ -50,6 +53,24 @@ WIN_README = """CSMP 中文输入法 · Windows 安装说明
       解决办法：在小狼毫「用户文件夹」设置里把用户目录改到纯英文路径（如 D:\\Rime），
       再运行 install.bat。
 """
+
+WEASEL_STEP_SEPARATE = """一、先安装小狼毫（Weasel）
+    到 https://rime.im 下载「小狼毫」并安装（0.15 或更新版本）。
+    已经装过可跳过。
+"""
+
+WEASEL_STEP_BUNDLED = """一、小狼毫（Weasel）已包含在本安装包里
+    没装过小狼毫的话，install.bat 会自动安装 {installer}，
+    只需在弹出的「是否允许此应用对你的设备进行更改」窗口里点「是」，
+    之后不用再点别的，脚本会接着安装 CSMP。已经装过小狼毫的会跳过这一步。
+    小狼毫是开源软件（GPL-3.0），源代码见 https://github.com/rime/weasel
+"""
+
+
+def win_readme(installer=None):
+    step = WEASEL_STEP_BUNDLED.format(installer=installer) if installer else WEASEL_STEP_SEPARATE
+    return WIN_README_TEMPLATE.replace("{WEASEL_STEP}", step)
+
 
 MOBILE_README = """CSMP 中文输入法 · 手机安装说明
 ====================================
@@ -97,22 +118,42 @@ def readme_bytes(text, windows):
 
 
 def main():
+    # 用法：pack.sh [windows] [windows-full] [mobile]，不带参数则打包 windows 和 mobile
+    # windows-full：附带 vendor/weasel/ 里的小狼毫安装程序
+    targets = set(sys.argv[1:]) or {"windows", "mobile"}
+    unknown = targets - {"windows", "windows-full", "mobile"}
+    if unknown:
+        sys.exit("未知目标：%s（可用 windows / windows-full / mobile）" % " ".join(sorted(unknown)))
     os.makedirs(DIST, exist_ok=True)
     out = []
 
-    win = os.path.join(DIST, f"CSMP-Windows-{DATE}.zip")
-    with zipfile.ZipFile(win, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        add_tree(z, RIME, "CSMP/rime/", exclude={"squirrel.custom.yaml"})
-        z.write(os.path.join(ROOT, "scripts", "install.ps1"), "CSMP/install.ps1")
-        z.write(os.path.join(ROOT, "scripts", "install.bat"), "CSMP/install.bat")
-        z.writestr("CSMP/安装说明.txt", readme_bytes(WIN_README, True))
-    out.append(win)
+    for full in (False, True):
+        if ("windows-full" if full else "windows") not in targets:
+            continue
+        installer = None
+        if full:
+            found = sorted(glob.glob(os.path.join(ROOT, "vendor", "weasel", "weasel-*-installer.exe")))
+            if not found:
+                sys.exit("找不到 vendor/weasel/weasel-*-installer.exe，请先从 https://github.com/rime/weasel/releases 下载")
+            installer = found[-1]
+        name = f"CSMP-Windows-含小狼毫-{DATE}.zip" if full else f"CSMP-Windows-{DATE}.zip"
+        win = os.path.join(DIST, name)
+        with zipfile.ZipFile(win, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            add_tree(z, RIME, "CSMP/rime/", exclude={"squirrel.custom.yaml"})
+            z.write(os.path.join(ROOT, "scripts", "install.ps1"), "CSMP/install.ps1")
+            z.write(os.path.join(ROOT, "scripts", "install.bat"), "CSMP/install.bat")
+            if installer:
+                z.write(installer, "CSMP/" + os.path.basename(installer))
+            readme = win_readme(os.path.basename(installer) if installer else None)
+            z.writestr("CSMP/安装说明.txt", readme_bytes(readme, True))
+        out.append(win)
 
-    mob = os.path.join(DIST, f"CSMP-手机-{DATE}.zip")
-    with zipfile.ZipFile(mob, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        add_tree(z, RIME, "", exclude={"squirrel.custom.yaml", "weasel.custom.yaml"})
-        z.writestr("安装说明.txt", readme_bytes(MOBILE_README, False))
-    out.append(mob)
+    if "mobile" in targets:
+        mob = os.path.join(DIST, f"CSMP-手机-{DATE}.zip")
+        with zipfile.ZipFile(mob, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            add_tree(z, RIME, "", exclude={"squirrel.custom.yaml", "weasel.custom.yaml"})
+            z.writestr("安装说明.txt", readme_bytes(MOBILE_README, False))
+        out.append(mob)
 
     for p in out:
         print(f"{p}  {os.path.getsize(p) / 1e6:.1f} MB")
