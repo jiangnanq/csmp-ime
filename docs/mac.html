@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>macOS 安装说明 · 圣经中文输入法</title>
+<meta name="description" content="圣经中文输入法 macOS 版的安装方法：双击安装被系统拦住时怎么办，或用终端一行命令安装。">
+<style>
+  :root {
+    --bg: #ffffff; --soft: #f6f7f9; --line: #e6e8eb; --text: #1f2328; --muted: #656d76;
+    --accent: #0078d7; --accent-dark: #005fa8;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  .top { padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  header { padding: 48px 0 12px; }
+  h1 { font-size: 34px; line-height: 1.25; margin: 0 0 10px; }
+  .lead { color: var(--muted); font-size: 18px; margin: 0; }
+  section { padding: 36px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+  h2 { font-size: 24px; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tag { font-size: 13px; font-weight: 500; color: var(--accent); background: #e8f2fc; border-radius: 99px; padding: 2px 10px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  ol.steps > li { position: relative; padding: 0 0 18px 44px; counter-increment: s; }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.steps > li b { font-weight: 600; }
+
+  /* 命令框 */
+  .cmd { display: flex; align-items: stretch; border: 1px solid #d0d7de; border-radius: 10px; overflow: hidden; margin: 8px 0 6px; background: #1f2328; }
+  .cmd pre { margin: 0; padding: 14px 16px; flex: 1; min-width: 0; overflow-x: auto; color: #e6edf3;
+    font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .cmd button { flex: none; border: 0; border-left: 1px solid #3d444d; background: #2d333b; color: #fff;
+    font: inherit; font-size: 14px; padding: 0 18px; cursor: pointer; }
+  .cmd button:hover { background: #373e47; }
+
+  /* 系统设置示意 */
+  .settings {
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 10px 0 4px;
+    box-shadow: 0 6px 22px rgba(31, 35, 40, .07); max-width: 560px;
+  }
+  .settings .bar { background: var(--soft); border-bottom: 1px solid var(--line); padding: 7px 12px; font-size: 13px; color: var(--muted); }
+  .settings .body { padding: 14px 18px 16px; font-size: 14px; }
+  .settings .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .settings .row { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+  .settings .fake-btn { flex: none; background: #fff; border: 1px solid #c8ccd1; border-radius: 6px; padding: 2px 12px;
+    font-size: 13px; box-shadow: 0 0 0 3px rgba(0, 120, 215, .25); }
+  .hint { color: var(--muted); font-size: 14px; }
+  .note { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; font-size: 15px; }
+  .note p { margin: 0 0 4px; } .note p:last-child { margin: 0; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 44px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 600px) { h1 { font-size: 28px; } ol.steps > li { padding-left: 40px; } }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><a href="./">← 圣经中文输入法</a></div></div>
+
+<header>
+  <div class="wrap">
+    <h1>macOS 安装说明</h1>
+    <p class="lead">安装包没有苹果的付费签名，第一次双击时系统会拦一下。下面两种方法任选一种，都只需要做一次。</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>方法一：终端一行命令 <span class="tag">最省事</span></h2>
+    <p class="sub">不用先下载，也不会被系统拦。</p>
+    <ol class="steps">
+      <li>打开<b>「终端」</b>：按 <kbd>⌘</kbd>+<kbd>空格</kbd>，输入「终端」或 Terminal，回车。</li>
+      <li>点下面的「复制」，粘贴到终端里（<kbd>⌘</kbd>+<kbd>V</kbd>），按回车：
+        <div class="cmd"><pre id="cmd">curl -fsSL https://jiangnanq.github.io/csmp-ime/install.sh | bash</pre><button type="button" id="copy">复制</button></div>
+      </li>
+      <li>提示输入密码时，输入<b>开机密码</b>再按回车。输入时屏幕上不显示，这是正常的。</li>
+      <li>看到「安装完成！」就好了。</li>
+    </ol>
+    <p class="hint">这条命令会从本项目的 GitHub 下载最新安装包并安装，脚本内容可以<a href="install.sh">在这里查看</a>。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>方法二：双击安装包</h2>
+    <p class="sub">先在<a href="./">首页</a>下载 <code>CSMP-Mac-….pkg</code>，然后：</p>
+    <ol class="steps">
+      <li>双击安装包。弹出「无法打开」「Apple 无法验证……」时，点<b>「完成」</b>或<b>「好」</b>（不要点「移到废纸篓」）。</li>
+      <li>打开<b>「系统设置」→「隐私与安全性」</b>，往下滚到「安全性」。</li>
+      <li>找到「已阻止打开 CSMP-Mac-….pkg」，点<b>「仍要打开」</b>，再输入开机密码：
+        <div class="settings" aria-hidden="true">
+          <div class="bar">系统设置 › 隐私与安全性</div>
+          <div class="body">
+            <div class="label">安全性</div>
+            <div class="row"><span>已阻止打开「CSMP-Mac-1.2.1.pkg」，因为 Apple 无法验证……</span><span class="fake-btn">仍要打开</span></div>
+          </div>
+        </div>
+      </li>
+      <li>安装窗口打开后，按提示点「继续」「安装」即可。</li>
+    </ol>
+    <p class="hint">如果「仍要打开」没出现，回到第 1 步再双击一次安装包；这个按钮只在被拦后约一小时内显示。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>装好以后</h2>
+    <div class="note">
+      <p><b>第一次装鼠须管的话，请先注销再登录</b>（苹果菜单 → 退出登录）。</p>
+      <p>到「系统设置 → 键盘 → 输入法」确认已添加「鼠须管」，在菜单栏切换到它就能打字，默认全拼。</p>
+      <p>按两下 <code>`</code> 引用经文，按一下 <code>`</code> 搜索经文，按 <code>~</code> 打开设置菜单。<code>`</code> 是数字 1 左边那个键。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="./">返回首页</a> · <a href="https://github.com/jiangnanq/csmp-ime/issues">遇到问题？反馈给我们</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("copy").addEventListener("click", function () {
+    var btn = this, text = document.getElementById("cmd").textContent;
+    function done() { btn.textContent = "已复制"; setTimeout(function () { btn.textContent = "复制"; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("cmd"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand("copy"); done(); } catch (e) {}
+    }
+  });
+</script>
+</body>
+</html>

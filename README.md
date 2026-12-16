@@ -15,6 +15,7 @@
 安装包没有付费签名，第一次打开时系统会拦一下：
 
 - **macOS**：提示「无法验证开发者」时，打开「系统设置 → 隐私与安全性」，在下方点「仍要打开」。
+  也可以在「终端」里一行命令安装（不会被拦）：`curl -fsSL https://jiangnanq.github.io/csmp-ime/install.sh | bash`，详见 [macOS 安装说明](https://jiangnanq.github.io/csmp-ime/mac.html)。
 - **Windows**：出现「Windows 已保护你的电脑」时，点「更多信息」→「仍要运行」。
 
 装好后：按 `~` 打开设置菜单，按两下 `` ` `` 引用经文，按一下 `` ` `` 搜索经文。

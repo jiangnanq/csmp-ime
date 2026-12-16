@@ -54,7 +54,9 @@
   .btn.secondary:hover { background: var(--soft); }
   .btn b { font-size: 17px; }
   .btn span { font-size: 13px; opacity: .8; }
-  .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .meta { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .mac-help { margin: 18px auto 0; font-size: 15px; background: #e8f2fc; color: #1f2328; display: inline-block;
+    padding: 6px 14px; border-radius: 99px; }
 
   section { padding: 44px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 26px; margin: 0 0 8px; }
@@ -157,6 +159,7 @@
         <b>下载 Windows 版</b><span>.exe · 26 MB · 含小狼毫</span>
       </a>
     </div>
+    <p class="mac-help">Mac 用户：双击被系统拦住？<a href="mac.html">看 macOS 安装说明</a>，或用终端一行命令安装。</p>
     <p class="meta"><span id="ver">版本 1.2.1</span> · 完全离线 · 免费开源 · <a href="https://github.com/jiangnanq/csmp-ime/releases">所有版本</a></p>
   </div>
 </header>
@@ -254,13 +257,13 @@
     <table>
       <thead><tr><th>系统</th><th>步骤</th></tr></thead>
       <tbody>
-        <tr><td><b>macOS</b></td><td>双击 .pkg 按提示安装。第一次装鼠须管需要<b>注销再登录</b>，然后在菜单栏切换到「鼠须管」。</td></tr>
+        <tr><td><b>macOS</b></td><td>双击 .pkg 按提示安装。第一次装鼠须管需要<b>注销再登录</b>，然后在菜单栏切换到「鼠须管」。被系统拦住时看 <a href="mac.html">macOS 安装说明</a>。</td></tr>
         <tr><td><b>Windows</b></td><td>双击 .exe，在「是否允许更改」里点「是」，等它部署完成，再按 <kbd>Win</kbd>+<kbd>空格</kbd> 切换到「小狼毫」。</td></tr>
       </tbody>
     </table>
     <div class="note" style="margin-top:20px">
       <p><b>第一次打开被系统拦住？</b>安装程序没有付费签名，属正常现象：</p>
-      <p>macOS：打开「系统设置 → 隐私与安全性」，在下方点「仍要打开」。</p>
+      <p>macOS：打开「系统设置 → 隐私与安全性」，在下方点「仍要打开」。也可以用终端一行命令安装，详见 <a href="mac.html">macOS 安装说明</a>。</p>
       <p>Windows：在「Windows 已保护你的电脑」里点「更多信息」→「仍要运行」。</p>
     </div>
   </div>
