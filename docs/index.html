@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSMP 中文输入法</title>
+<meta name="description" content="基于 Rime 的离线拼音输入法，打几个字母就能输入和合本经文。支持 macOS 和 Windows。">
+<style>
+  :root {
+    --bg: #ffffff;
+    --soft: #f6f7f9;
+    --line: #e6e8eb;
+    --text: #1f2328;
+    --muted: #656d76;
+    --accent: #0078d7;
+    --accent-dark: #005fa8;
+    --panel: #fafafa;
+    --panel-line: #e0e0e0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .9em; background: var(--soft); border: 1px solid var(--line);
+    border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere;
+  }
+  .keys > *, .shots > *, .feature-list > * { min-width: 0; }
+  .cand { overflow-wrap: anywhere; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  /* 顶部 */
+  header { padding: 72px 0 40px; text-align: center; }
+  .logo {
+    width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 16px;
+    background: var(--accent); color: #fff; font-size: 30px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  h1 { font-size: 40px; line-height: 1.2; margin: 0 0 12px; letter-spacing: .02em; }
+  .tagline { font-size: 19px; color: var(--muted); margin: 0 auto 32px; max-width: 560px; }
+  .downloads { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; flex-direction: column; align-items: flex-start;
+    min-width: 230px; padding: 14px 22px; border-radius: 12px;
+    background: var(--accent); color: #fff; text-align: left;
+  }
+  .btn:hover { background: var(--accent-dark); text-decoration: none; }
+  .btn.secondary { background: #fff; color: var(--text); border: 1px solid var(--line); }
+  .btn.secondary:hover { background: var(--soft); }
+  .btn b { font-size: 17px; }
+  .btn span { font-size: 13px; opacity: .8; }
+  .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+
+  /* 截图示意：编辑器 + 候选窗 */
+  .shots { display: grid; gap: 28px; }
+  .shot figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; }
+  .shot figcaption b { color: var(--text); }
+  figure { margin: 0; }
+  .window {
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    background: #fff; box-shadow: 0 8px 28px rgba(31, 35, 40, .08);
+  }
+  .titlebar {
+    height: 34px; background: var(--soft); border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 7px; padding: 0 12px;
+  }
+  .titlebar i { width: 11px; height: 11px; border-radius: 50%; background: #d9dce0; display: block; }
+  .titlebar em { margin-left: 10px; font-style: normal; font-size: 12px; color: var(--muted); }
+  .doc { padding: 22px 24px 26px; font-size: 16px; min-height: 190px; }
+  .typed { border-bottom: 1px solid var(--accent); }
+  .caret { display: inline-block; width: 1px; height: 1.1em; background: var(--text); vertical-align: -2px; margin-left: 1px; }
+  .panel {
+    margin: 10px 0 0 24px; max-width: 640px; background: var(--panel);
+    border: 1px solid var(--panel-line); border-radius: 8px; padding: 8px 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .10); font-size: 15px; line-height: 1.55;
+  }
+  .preedit { color: #333; padding: 2px 4px 6px; font-size: 14px; }
+  .cands { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+  .cand { padding: 3px 8px; border-radius: 6px; color: #222; }
+  .cand .n { color: #999; margin-right: 6px; font-size: 13px; }
+  .cand .c { color: #999; font-size: 13px; margin-left: 6px; }
+  .cand.on { background: var(--accent); color: #fff; }
+  .cand.on .n, .cand.on .c { color: #eee; }
+
+  /* 用法 */
+  .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .key { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; }
+  .key kbd { font-size: 15px; background: #fff; }
+  .key h3 { font-size: 17px; margin: 10px 0 4px; }
+  .key p { margin: 0; font-size: 14px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td, th { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 14px; }
+  .feature-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 28px; padding: 0; margin: 0; list-style: none; }
+  .feature-list li { padding-left: 22px; position: relative; }
+  .feature-list li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .note { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+  .note p { margin: 0 0 6px; }
+  .note p:last-child { margin: 0; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 600px) {
+    header { padding: 48px 0 28px; }
+    h1 { font-size: 32px; }
+    .tagline { font-size: 17px; }
+    .btn { min-width: 0; width: 100%; }
+    .panel { margin-left: 0; }
+    .doc { padding: 16px; }
+    table, thead, tbody, tr, td { display: block; }
+    thead { display: none; }
+    tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+    td { border: 0; padding: 2px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">经</div>
+    <h1>CSMP 中文输入法</h1>
+    <p class="tagline">离线拼音输入法，打几个字母就能输入和合本经文，带章节出处。</p>
+    <div class="downloads">
+      <a class="btn" id="dl-mac" href="https://github.com/jiangnanq/csmp-ime/releases/download/v1.2.1/CSMP-Mac-1.2.1-20261216.pkg">
+        <b>下载 macOS 版</b><span>.pkg · 43 MB · 含鼠须管</span>
+      </a>
+      <a class="btn" id="dl-win" href="https://github.com/jiangnanq/csmp-ime/releases/download/v1.2.1/CSMP-Setup-1.2.1-20261216.exe">
+        <b>下载 Windows 版</b><span>.exe · 26 MB · 含小狼毫</span>
+      </a>
+    </div>
+    <p class="meta"><span id="ver">版本 1.2.1</span> · 完全离线 · 免费开源 · <a href="https://github.com/jiangnanq/csmp-ime/releases">所有版本</a></p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>看看效果</h2>
+    <p class="lead">按章节引用，或者用几个字的拼音搜索经文。</p>
+    <div class="shots">
+
+      <figure class="shot">
+        <div class="window">
+          <div class="titlebar"><i></i><i></i><i></i><em>讲章.docx</em></div>
+          <div class="doc">
+            保罗在狱中写道：<span class="typed">``yfs3:1</span><span class="caret"></span>
+            <div class="panel" aria-hidden="true">
+              <div class="preedit">以弗所书 3:1</div>
+              <div class="cands">
+                <span class="cand on"><span class="n">1</span>因此，我—保罗为你们外邦人作了基督耶稣被囚的，替你们祈祷。（以弗所书 3:1）</span>
+                <span class="cand"><span class="n">2</span>以弗所书 3:1 因此，我—保罗为你们外邦人作了基督耶稣被囚的……</span>
+                <span class="cand"><span class="n">3</span>因此，我—保罗为你们外邦人作了……</span>
+                <span class="cand"><span class="n">4</span>以弗所书 3:1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>引用经文</b>：按两下 <code>`</code>，打书卷和章节。书卷不必打全，<code>yfs</code> 就是以弗所书。回车上屏，↓ 换成「出处在前」等格式。</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="window">
+          <div class="titlebar"><i></i><i></i><i></i><em>查经笔记.txt</em></div>
+          <div class="doc">
+            关于圣灵的应许：<span class="typed">`shengling</span><span class="caret"></span>
+            <div class="panel" aria-hidden="true">
+              <div class="preedit">〔圣灵〕 1/2 ←→换词&nbsp;&nbsp;第1/6页</div>
+              <div class="cands">
+                <span class="cand on"><span class="n">1</span>但圣灵降临在你们身上，你们就必得着能力，并要在耶路撒冷、犹太全地，和撒马利亚，直到地极，作我的见证。」（使徒行传 1:8）</span>
+                <span class="cand"><span class="n">2</span>所以，你们要去，使万民作我的门徒，奉父、子、圣灵的名给他们施洗。（马太福音 28:19）</span>
+                <span class="cand"><span class="n">3</span>当时，耶稣被圣灵引到旷野，受魔鬼的试探。（马太福音 4:1）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>搜索经文</b>：按一下 <code>`</code>，打关键字的拼音。常被引用的经文排在前面，← → 换同音词（如 圣灵 / 生灵），<code>=</code> <code>-</code> 翻页。</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>三个键</h2>
+    <p class="lead">平时就是普通的拼音输入法，需要经文时按下面的键。</p>
+    <div class="keys">
+      <div class="key"><kbd>``</kbd><h3>引用经文</h3><p>书卷 + 章:节，如 <code>``yhfy3:16</code>、<code>``chuang1.1-3</code>、<code>``shi23</code>（整章）</p></div>
+      <div class="key"><kbd>`</kbd><h3>搜索经文</h3><p>关键字拼音，如 <code>`shenaishiren</code>，也可只打首字母 <code>`yhhswdmz</code></p></div>
+      <div class="key"><kbd>~</kbd><h3>设置菜单</h3><p>全拼 / 双拼、简体 / 繁体、全角 / 半角、中英文标点，可用鼠标点</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>特点</h2>
+    <ul class="feature-list">
+      <li>完全离线，不上传任何输入内容</li>
+      <li>和合本全文，带章节出处，可选多种格式</li>
+      <li>雾凇拼音大词库，日常打字顺手</li>
+      <li>默认全拼，也有微软双拼</li>
+      <li>一键切换简体 / 繁体</li>
+      <li>macOS、Windows 同一套设置</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>安装</h2>
+    <p class="lead">下载后双击安装。没有输入法框架的话会一并装上，装好就是全拼。</p>
+    <table>
+      <thead><tr><th>系统</th><th>步骤</th></tr></thead>
+      <tbody>
+        <tr><td><b>macOS</b></td><td>双击 .pkg 按提示安装。第一次装鼠须管需要<b>注销再登录</b>，然后在菜单栏切换到「鼠须管」。</td></tr>
+        <tr><td><b>Windows</b></td><td>双击 .exe，在「是否允许更改」里点「是」，等它部署完成，再按 <kbd>Win</kbd>+<kbd>空格</kbd> 切换到「小狼毫」。</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:20px">
+      <p><b>第一次打开被系统拦住？</b>安装程序没有付费签名，属正常现象：</p>
+      <p>macOS：打开「系统设置 → 隐私与安全性」，在下方点「仍要打开」。</p>
+      <p>Windows：在「Windows 已保护你的电脑」里点「更多信息」→「仍要运行」。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>CSMP 中文输入法 · <a href="https://github.com/jiangnanq/csmp-ime">源代码与说明</a> · <a href="https://github.com/jiangnanq/csmp-ime/issues">反馈问题</a></p>
+    <p>基于 <a href="https://rime.im">Rime 中州韵</a>，附带 <a href="https://github.com/rime/squirrel">鼠须管</a>、<a href="https://github.com/rime/weasel">小狼毫</a>、<a href="https://github.com/iDvel/rime-ice">雾凇拼音</a>（均为 GPL-3.0 开源软件）。经文为和合本。上面的截图为示意图，内容取自输入法的实际候选。</p>
+  </div>
+</footer>
+
+<script>
+  // 有新版本时自动换成最新的下载链接；取不到就用上面写好的链接
+  fetch("https://api.github.com/repos/jiangnanq/csmp-ime/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      rel.assets.forEach(function (a) {
+        var mb = Math.round(a.size / 1048576) + " MB";
+        if (/\.pkg$/i.test(a.name)) {
+          var m = document.getElementById("dl-mac");
+          m.href = a.browser_download_url;
+          m.querySelector("span").textContent = ".pkg · " + mb + " · 含鼠须管";
+        } else if (/\.exe$/i.test(a.name)) {
+          var w = document.getElementById("dl-win");
+          w.href = a.browser_download_url;
+          w.querySelector("span").textContent = ".exe · " + mb + " · 含小狼毫";
+        }
+      });
+      if (rel.tag_name) document.getElementById("ver").textContent = "版本 " + rel.tag_name.replace(/^v/, "");
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>

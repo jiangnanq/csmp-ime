@@ -5,7 +5,7 @@
 
 ## 下载安装（傻瓜包）
 
-到 [Releases](https://github.com/jiangnanq/csmp-ime/releases/latest) 下载，双击安装即可，默认 **CSMP全拼**：
+到 [下载页](https://jiangnanq.github.io/csmp-ime/) 或 [Releases](https://github.com/jiangnanq/csmp-ime/releases/latest) 下载，双击安装即可，默认 **CSMP全拼**：
 
 | 系统 | 文件 | 说明 |
 |---|---|---|
