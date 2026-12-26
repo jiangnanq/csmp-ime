@@ -1,0 +1,34 @@
+/* iPhone 版三个页面共用：ios-help.html / ios-privacy.html / ios-legal.html */
+:root { --bg:#fff; --soft:#f6f7f9; --line:#e6e8eb; --text:#1f2328; --muted:#5f6771; --accent:#99381f; --tint:#fbf1ec; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+  background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+nav { border-bottom: 1px solid var(--line); font-size: 15px; }
+nav .wrap { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-top: 14px; padding-bottom: 14px; }
+nav a { text-decoration: none; padding: 4px 0; }
+nav a[aria-current] { color: var(--text); font-weight: 600; }
+header { padding: 40px 0 8px; }
+h1 { font-size: 32px; line-height: 1.3; margin: 0 0 10px; }
+.lead { color: var(--muted); margin: 0; }
+section { padding: 28px 0; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+h2 { font-size: 23px; line-height: 1.4; margin: 0 0 10px; }
+h3 { font-size: 18px; margin: 22px 0 4px; }
+p { margin: 0 0 12px; }
+ol, ul { margin: 0 0 12px; padding-left: 1.5em; }
+li { margin-bottom: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 8px 0 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; font-size: 14px; }
+.note { background: var(--tint); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+.note p:last-child { margin: 0; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 44px; color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) { h1 { font-size: 27px; } }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#16181b; --soft:#23262b; --line:#33373d; --text:#e8eaed; --muted:#a3abb5; --accent:#ed9e6b; --tint:#2b221d; }
+}
