@@ -1,0 +1,28 @@
+# 对照用例：[方案] 后面是按键；`` 引用经文，` 搜索经文
+[csmp]
+nihao woaini zhongguorenmin zhongguoren xian xianshi fangan srf wsm zhongg shurf qingwen shenme
+jintiantianqihenhao womenyiqiqudaogaoba yesujidushiwomendejiuzhu shenaishiren nihaoma nihaozh
+yinweishenaishiren womendeshenyehehua ganxiezhu gongzuo shenghuo dianhua zhonguo tain hoa xuexi
+qizhongbaokuo zhegewentihenzhongyao mingtianzaoshangjiudian shengjing jiaohui mushi chuandaoren
+daogaoba qudaogaoba qudaogao xiandai xianshiren xianzai nihaoya zhongguoshi women tamen danshi suoyi ruguo
+daogao zanmei jiushu enhui pingan aixin xiwang xinxin lv nve jv qu yuan ying ai e en ang er
+wobuzhidao xiexieni duibuqi meiguanxi zaijian beijing shanghai guangzhou xi'an fang'an shi's
+bzd zgr yszz ysjd xdz jtw dajiahao zhudedaowen yongyuandeshengming shengling shizijia fuhuo
+s y zh a z woyaoqushudianmaishu zhejianshihenjiandan taqunianqulebeijing
+# ``jud5-7 不列入：电脑版把这里的 - 当成翻页（因为同时列出了士师记），手机版按 README 当成节的范围
+[csmp]
+``yhfy3:16 ``yhfy3 ``chuang3:1-3 ``shi23 ``yfs ``yfs3:1 ``jud5 ``jud ``yd3 ``gen1:1 ``1co13:4-8
+``yue3:16-18 ``shi ``shi3 ``csj24:29 ``csj24:28-31 ``mat18:11 ``linqian13 ``lq13:4 ``yuehan1:1 ``ps150
+``yifusuo2:8 ``sng1 ``3jn4 ``1jn4:8 ``rev22:21 ``y ``ma ``qishilu1:3 ``yisaiyashu53:5-6 ``shi200 ``rom8:28-
+``chuangshiji1 ``psa119:176 ``mt5:3 ``matai5:3-12 ``hbl11:1 ``tit2:11 ``oba1:3 ``phm1
+[csmp]
+`shenaishiren `aishihengjiurennai `fanshidounengzuo `yhhswdmz `nanren `shangdi `yesu `ai `shenjiushiai
+`qichu `wodemuzhe `xinxin `shengling `daolu `jiushi `xiwang `shizijia `chongsheng `enhui `pingan `zhihui
+`yiselie `moxi `dawei `yelusaleng `yinxinchengyi `buyaopa `buyaohaipa `yongsheng `tianguo `huigai `yssm `sars
+`shiban `shenshiling `jidu `fuhuo `nimenyaoxianqiu `aibulinshe `mima `xianzhi `zhe `ta `wo `de
+[csmp_sp]
+nihk vsgoor woaini ufaiuirf jbvu ufme xmui womfdeuf xtxi kdxibyui hrying
+``yifusouu3:1 ``ytfy3:16 ``gen1:1 ``ippa ``yifusouu ``uipm23:1 ``mata5:3
+`ufaiuirf `njrf `yesu `ygug `vihv
+[csmp trad]
+toufa yihou huanghou ganjing fazhan ``yhfy3:16 ``rev22:21 `shenaishiren `nanren `yihou zhonghuarenmin

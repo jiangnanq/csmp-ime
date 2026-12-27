@@ -1,0 +1,6 @@
+Config/Local.xcconfig
+CSMPKeyboard/Data/
+xcuserdata/
+build/
+__pycache__/
+.DS_Store

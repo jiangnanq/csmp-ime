@@ -1,0 +1,17 @@
+<resources>
+    <color name="icon_background">#842B1A</color>
+    <color name="accent">#993821</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="board">#E4E6EA</color>
+    <color name="key">#FFFFFF</color>
+    <color name="key_function">#C3C8D0</color>
+    <color name="key_pressed">#A9B0BB</color>
+    <color name="key_shadow">#38000000</color>
+    <color name="popup">#FFFFFF</color>
+    <color name="text">#17181A</color>
+    <color name="text_secondary">#5B5F66</color>
+    <color name="divider">#26000000</color>
+    <color name="danger">#B3261E</color>
+    <color name="page">#F5F5F7</color>
+    <color name="ok">#1E7D34</color>
+</resources>
